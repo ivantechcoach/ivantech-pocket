@@ -34,13 +34,21 @@ async function postJson(path: string, body: unknown): Promise<unknown> {
 export async function transcribeVoiceNote(uri: string, language: Language): Promise<string> {
   if (!API_BASE_URL) throw new BackendNotConfiguredError();
   const form = new FormData();
-  // React Native FormData file part.
+  // Expo's fetch rejects file FormData parts ("Unsupported FormDataPart
+  // implementation"); React Native's XMLHttpRequest networking accepts the
+  // classic {uri,name,type} part, so upload through XHR instead.
   form.append('file', { uri, name: 'voice-note.m4a', type: 'audio/m4a' } as unknown as Blob);
   form.append('language', language);
-  const res = await fetch(`${API_BASE_URL}/api/transcribe`, { method: 'POST', body: form });
-  if (res.status === 501) throw new BackendNotConfiguredError();
-  if (!res.ok) throw new Error(`backend-${res.status}`);
-  const data = (await res.json()) as { text?: unknown };
+  const { status, body } = await new Promise<{ status: number; body: string }>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_BASE_URL}/api/transcribe`);
+    xhr.onload = () => resolve({ status: xhr.status, body: xhr.responseText });
+    xhr.onerror = () => reject(new Error('network-error'));
+    xhr.send(form);
+  });
+  if (status === 501) throw new BackendNotConfiguredError();
+  if (status < 200 || status >= 300) throw new Error(`backend-${status}`);
+  const data = JSON.parse(body) as { text?: unknown };
   if (typeof data.text !== 'string' || !data.text.trim()) throw new Error('empty-transcript');
   return data.text.trim();
 }

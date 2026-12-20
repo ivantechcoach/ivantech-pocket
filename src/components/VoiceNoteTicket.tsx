@@ -43,6 +43,7 @@ export function VoiceNoteTicket() {
   const [transcript, setTranscript] = useState('');
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [errorDetail, setErrorDetail] = useState('');
   const stopping = useRef(false);
 
   useEffect(() => { void loadTickets().then(setTickets); }, []);
@@ -86,7 +87,8 @@ export function VoiceNoteTicket() {
       setDraft(result);
       setTranscript(result.transcript);
       setPhase('draft');
-    } catch {
+    } catch (error) {
+      setErrorDetail(error instanceof Error ? error.message : String(error));
       setPhase('error');
     }
   };
@@ -154,7 +156,7 @@ export function VoiceNoteTicket() {
         )}
         {phase === 'permission' && <Notice>{t('note.permission')}</Notice>}
         {phase === 'working' && <Body>{t('note.working')}</Body>}
-        {phase === 'error' && <Notice>{t('note.error')}</Notice>}
+        {phase === 'error' && <Notice>{`${t('note.error')} (${errorDetail})`}</Notice>}
 
         <Text style={styles.label}>{t('note.writeLabel')}</Text>
         <TextInput
