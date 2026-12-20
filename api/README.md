@@ -1,13 +1,13 @@
 # IvanTechPocket backend proxy (Vercel Functions)
 
-Phase 3 endpoints. **Not deployed yet** — this folder is deploy-ready code.
-The app runs in labelled DEMO mode until the backend is live and
-`EXPO_PUBLIC_API_BASE_URL` points at it.
+Phase 3–4 endpoints, deployed on Vercel at `api.ivantechcoach.com`.
+The app points at it via `EXPO_PUBLIC_API_BASE_URL` (public config only).
 
 | Endpoint | Does | Key (server env only) |
 |---|---|---|
 | `POST /api/transcribe` | Multipart voice note (≤8 MB, client cap 60 s) → ElevenLabs Scribe | `ELEVENLABS_API_KEY` |
 | `POST /api/classify` | `{transcript, language}` → Gemini → validated `{category, urgency, summary}` | `GEMINI_API_KEY` |
+| `POST /api/agent-token` | Ephemeral ElevenAgents conversation token (WebRTC) for the live triage agent | `ELEVENLABS_API_KEY` + `ELEVENLABS_AGENT_ID` |
 
 Without a key, an endpoint answers **501 `backend-not-configured`** and the
 app honestly falls back to DEMO mode. Keys are never echoed in responses.
@@ -20,7 +20,10 @@ app honestly falls back to DEMO mode. Keys are never echoed in responses.
    - `ELEVENLABS_API_KEY` — from ElevenLabs (Starter plan already paid).
    - `GEMINI_API_KEY` — free-tier key from Google AI Studio (Gemini Pro
      subscription does **not** include API usage; free tier is enough).
-   - Optional: `GEMINI_MODEL` (default `gemini-2.0-flash`),
+   - `ELEVENLABS_AGENT_ID` — Phase 4 live agent (see `docs/agent-prompt.md`
+     for creation, prompt, voice and the 180 s cap). The server key needs
+     the Conversational AI permission enabled.
+   - Optional: `GEMINI_MODEL` (default `gemini-3.5-flash-lite`),
      `SCRIBE_MODEL_ID` (default `scribe_v1`),
      `ALLOWED_ORIGINS` (comma-separated, for web builds).
 3. Attach the domain `api.ivantechcoach.com` in Vercel → Settings →
@@ -43,3 +46,6 @@ app honestly falls back to DEMO mode. Keys are never echoed in responses.
 - Model choice is forced server-side; clients cannot pick pricier models.
 - Scribe usage draws from the ElevenLabs Starter allowance; Gemini Flash
   free tier covers short classification calls. Review usage before demos.
+- Live agent sessions cap at 3 minutes in the app (visible countdown,
+  automatic cut-off) and at 180 s in the agent settings; Starter includes
+  75 agent minutes/month. The agent stays private (token required).

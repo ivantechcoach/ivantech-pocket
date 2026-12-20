@@ -101,3 +101,26 @@ the MVP. Full plan and phase criteria live in the project plan document.
   is stored or invented for WhatsApp.
 - Deploying the proxy or setting real keys is Jaime's guided step
   (`api/README.md`); do not deploy or spend credits without his approval.
+
+## Live triage agent (Phase 4)
+
+- ElevenAgents via the official `@elevenlabs/react-native` SDK
+  (WebRTC/LiveKit). Native modules: **development build / internal APK
+  only — Expo Go cannot load it**; the app detects Expo Go and shows an
+  honest notice instead of crashing (`src/components/LiveTriageAgent.tsx`
+  lazy-requires the SDK outside Expo Go).
+- The app gets an ephemeral conversation token from
+  `POST /api/agent-token`; `ELEVENLABS_API_KEY` (needs Conversational AI
+  permission) and `ELEVENLABS_AGENT_ID` live only in Vercel. Agent stays
+  private (token required), never public.
+- Session cap 3 minutes: visible countdown + automatic cut-off in the app
+  (`src/lib/agent.ts`, unit-tested) AND 180 s max duration in the agent
+  settings. Starter allowance is 75 agent minutes/month — do not raise
+  the cap without Jaime's approval.
+- System prompt, runbook, first message and creation steps live in
+  `docs/agent-prompt.md` (single source; paste from there). On finish the
+  transcript goes through the Phase 3 classification pipeline into a
+  local ticket.
+- Unconfigured agent (501) shows "agent not configured yet" — never fake
+  a conversation. Creating the agent / spending agent minutes is Jaime's
+  guided step.

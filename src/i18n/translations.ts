@@ -15,7 +15,7 @@ export const es = {
   'app.name': 'IvanTechPocket',
   'app.byline': 'by Ivan Tech Coach',
   'app.tagline': 'Tu técnico de bolsillo por voz',
-  'app.phase': 'Fase 3 · Nota de voz a ticket',
+  'app.phase': 'Fase 4 · Agente de triaje por voz',
 
   'tab.home': 'Inicio',
   'tab.triage': 'Triaje',
@@ -40,11 +40,11 @@ export const es = {
 
   'triage.title': 'Triaje por voz',
   'triage.body':
-    'Deja una nota de voz o escribe tu problema y lo convertimos en ticket. El agente conversacional de diagnóstico llega en la Fase 4.',
+    'Habla en directo con el agente de triaje, deja una nota de voz o escribe tu problema: todo termina en un ticket estructurado.',
   'triage.status':
-    'Estado honesto: nota de voz a ticket lista (Fase 3); sin backend desplegado funciona en modo DEMO sin gastar créditos. Agente en vivo: Fase 4.',
+    'Estado honesto: nota de voz a ticket funcionando con backend real; el agente en vivo (Fase 4) necesita development build y agente configurado.',
   'triage.next':
-    'Siguiente: triaje por voz con agente (Fase 4), con topes de sesión visibles de 3 minutos.',
+    'Siguiente: ReforCAT DEMO en vivo con PIN de administrador (Fase 5).',
 
   'guides.title': 'Guías en audio',
   'guides.body':
@@ -131,6 +131,22 @@ export const es = {
   'urg.medium': 'Media',
   'urg.high': 'Alta',
 
+  'agent.title': 'Agente de triaje en directo',
+  'agent.body': 'Conversación por voz con la voz de Jaime siguiendo su runbook N1–N2. Al terminar se genera tu ticket automáticamente.',
+  'agent.start': 'Hablar con el agente',
+  'agent.end': 'Terminar conversación',
+  'agent.idle': 'Listo para hablar',
+  'agent.connecting': 'Conectando…',
+  'agent.listening': 'Te escucho',
+  'agent.speaking': 'El agente está hablando',
+  'agent.finishing': 'Generando tu ticket…',
+  'agent.done': 'Conversación terminada',
+  'agent.notConfigured': 'Agente no configurado todavía: falta crear el agente y conectar el backend. La nota de voz sigue funcionando.',
+  'agent.needsDevBuild': 'El agente en vivo necesita una development build (no funciona en Expo Go por el audio WebRTC nativo). La nota de voz y las guías sí funcionan aquí.',
+  'agent.error': 'La conversación falló. Inténtalo de nuevo o deja una nota de voz.',
+  'agent.limitNote': 'Sesión máxima: 3 minutos, con cuenta atrás visible y corte automático.',
+  'agent.ticketSaved': 'Ticket generado desde la conversación y guardado en este dispositivo.',
+
   'settings.title': 'Ajustes',
   'settings.language': 'Idioma',
   'settings.language.body': 'El cambio se aplica al instante en toda la app.',
@@ -149,7 +165,7 @@ export const ca: Record<TranslationKey, string> = {
   'app.name': 'IvanTechPocket',
   'app.byline': 'by Ivan Tech Coach',
   'app.tagline': 'El teu tècnic de butxaca per veu',
-  'app.phase': 'Fase 3 · Nota de veu a tiquet',
+  'app.phase': 'Fase 4 · Agent de triatge per veu',
 
   'tab.home': 'Inici',
   'tab.triage': 'Triatge',
@@ -174,11 +190,11 @@ export const ca: Record<TranslationKey, string> = {
 
   'triage.title': 'Triatge per veu',
   'triage.body':
-    "Deixa una nota de veu o escriu el teu problema i el convertim en tiquet. L'agent conversacional de diagnòstic arriba a la Fase 4.",
+    "Parla en directe amb l'agent de triatge, deixa una nota de veu o escriu el teu problema: tot acaba en un tiquet estructurat.",
   'triage.status':
-    "Estat honest: nota de veu a tiquet a punt (Fase 3); sense backend desplegat funciona en mode DEMO sense gastar crèdits. Agent en directe: Fase 4.",
+    "Estat honest: nota de veu a tiquet funcionant amb backend real; l'agent en directe (Fase 4) necessita development build i agent configurat.",
   'triage.next':
-    'Següent: triatge per veu amb agent (Fase 4), amb límits de sessió visibles de 3 minuts.',
+    'Següent: ReforCAT DEMO en directe amb PIN d\'administrador (Fase 5).',
 
   'guides.title': 'Guies en àudio',
   'guides.body':
@@ -265,6 +281,22 @@ export const ca: Record<TranslationKey, string> = {
   'urg.medium': 'Mitjana',
   'urg.high': 'Alta',
 
+  'agent.title': 'Agent de triatge en directe',
+  'agent.body': "Conversa per veu amb la veu d'en Jaime seguint el seu runbook N1–N2. En acabar es genera el teu tiquet automàticament.",
+  'agent.start': "Parlar amb l'agent",
+  'agent.end': 'Acabar la conversa',
+  'agent.idle': 'A punt per parlar',
+  'agent.connecting': 'Connectant…',
+  'agent.listening': "T'escolto",
+  'agent.speaking': "L'agent està parlant",
+  'agent.finishing': 'Generant el teu tiquet…',
+  'agent.done': 'Conversa acabada',
+  'agent.notConfigured': "Agent no configurat encara: falta crear l'agent i connectar el backend. La nota de veu continua funcionant.",
+  'agent.needsDevBuild': "L'agent en directe necessita una development build (no funciona a Expo Go per l'àudio WebRTC natiu). La nota de veu i les guies sí que funcionen aquí.",
+  'agent.error': 'La conversa ha fallat. Torna-ho a provar o deixa una nota de veu.',
+  'agent.limitNote': 'Sessió màxima: 3 minuts, amb compte enrere visible i tall automàtic.',
+  'agent.ticketSaved': 'Tiquet generat des de la conversa i desat en aquest dispositiu.',
+
   'settings.title': 'Ajustos',
   'settings.language': 'Idioma',
   'settings.language.body': "El canvi s'aplica a l'instant a tota l'app.",
@@ -280,7 +312,7 @@ export const en: Record<TranslationKey, string> = {
   'app.name': 'IvanTechPocket',
   'app.byline': 'by Ivan Tech Coach',
   'app.tagline': 'Your pocket technician, by voice',
-  'app.phase': 'Phase 3 · Voice note to ticket',
+  'app.phase': 'Phase 4 · Voice triage agent',
 
   'tab.home': 'Home',
   'tab.triage': 'Triage',
@@ -305,11 +337,11 @@ export const en: Record<TranslationKey, string> = {
 
   'triage.title': 'Voice triage',
   'triage.body':
-    'Leave a voice note or type your problem and we turn it into a ticket. The conversational diagnosis agent arrives in Phase 4.',
+    'Talk live with the triage agent, leave a voice note or type your problem: everything ends as a structured ticket.',
   'triage.status':
-    'Honest status: voice-note-to-ticket is ready (Phase 3); with no backend deployed it runs in DEMO mode spending no credits. Live agent: Phase 4.',
+    'Honest status: voice-note-to-ticket works with the real backend; the live agent (Phase 4) needs a development build and a configured agent.',
   'triage.next':
-    'Next: voice triage with an agent (Phase 4), with visible 3-minute session caps.',
+    'Next: live ReforCAT DEMO with admin PIN (Phase 5).',
 
   'guides.title': 'Audio guides',
   'guides.body':
@@ -395,6 +427,22 @@ export const en: Record<TranslationKey, string> = {
   'urg.low': 'Low',
   'urg.medium': 'Medium',
   'urg.high': 'High',
+
+  'agent.title': 'Live triage agent',
+  'agent.body': "Voice conversation in Jaime's voice following his N1–N2 runbook. Your ticket is generated automatically when it ends.",
+  'agent.start': 'Talk to the agent',
+  'agent.end': 'End conversation',
+  'agent.idle': 'Ready to talk',
+  'agent.connecting': 'Connecting…',
+  'agent.listening': 'Listening to you',
+  'agent.speaking': 'The agent is speaking',
+  'agent.finishing': 'Generating your ticket…',
+  'agent.done': 'Conversation ended',
+  'agent.notConfigured': 'Agent not configured yet: the agent still needs creating and the backend connecting. Voice notes keep working.',
+  'agent.needsDevBuild': 'The live agent needs a development build (it cannot run in Expo Go due to native WebRTC audio). Voice notes and guides do work here.',
+  'agent.error': 'The conversation failed. Try again or leave a voice note.',
+  'agent.limitNote': 'Maximum session: 3 minutes, with a visible countdown and automatic cut-off.',
+  'agent.ticketSaved': 'Ticket generated from the conversation and saved on this device.',
 
   'settings.title': 'Settings',
   'settings.language': 'Language',

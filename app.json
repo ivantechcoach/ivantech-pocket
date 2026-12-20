@@ -2,13 +2,16 @@
   "expo": {
     "name": "IvanTechPocket",
     "slug": "ivantech-pocket",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ivantechcoach.ivantechpocket"
+      "bundleIdentifier": "com.ivantechcoach.ivantechpocket",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "IvanTechPocket uses the microphone to talk with the voice triage agent and record voice notes for your support ticket."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +21,13 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.ivantechcoach.ivantechpocket"
+      "package": "com.ivantechcoach.ivantechpocket",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.INTERNET"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,7 +44,9 @@
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }
-      ]
+      ],
+      "@config-plugins/react-native-webrtc",
+      "@livekit/react-native-expo-plugin"
     ],
     "experiments": {
       "typedRoutes": true

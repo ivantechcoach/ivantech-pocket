@@ -10,14 +10,15 @@ about what exists and what does not (yet).
 
 > **Resumen en español:** IvanTechPocket es la app móvil de Ivan Tech Coach:
 > triaje de soporte por voz, guías en audio pregeneradas y una demo integrada
-> para pymes (ReforCAT DEMO, empresa ficticia de reformas). Está en **Fase 3
-> (nota de voz a ticket)**: grabar (≤60 s) o escribir un problema lo
-> convierte en ticket local estructurado, enviable por correo o compartir
-> (WhatsApp). Sin backend desplegado funciona en modo DEMO etiquetado, sin
-> gastar créditos; el proxy de Vercel (`api/`) está listo para desplegar.
-> Las guías en audio (Fase 2) ya suenan en la tablet de Jaime.
+> para pymes (ReforCAT DEMO, empresa ficticia de reformas). Está en **Fase 4
+> (agente de triaje por voz)**: conversación en directo con la voz clonada
+> de Jaime siguiendo su runbook N1–N2, sesión máxima de 3 minutos con
+> cuenta atrás visible y ticket automático al terminar. La nota de voz a
+> ticket (Fase 3) ya funciona con backend real en la tablet de Jaime; el
+> agente en vivo necesita development build (WebRTC nativo, no Expo Go) y
+> crear el agente en ElevenLabs (`docs/agent-prompt.md`).
 
-## Status: Phase 3 — voice note to ticket ✅ (DEMO mode until backend deploy)
+## Status: Phase 4 — live voice triage agent (built; agent creation + dev build pending)
 
 What works today:
 
@@ -51,14 +52,26 @@ What works today:
   `api/` (Scribe + Gemini, keys server-side only, 501 when unconfigured).
   With no backend deployed it runs in clearly-labelled **DEMO mode**:
   editable sample transcript + local keyword classification, zero credits.
-- **Honest placeholder** for the live triage agent (Phase 4), labelled
-  with its phase instead of fake functionality.
+- **Live triage agent (Phase 4):** ElevenAgents conversation in Jaime's
+  cloned voice following his N1–N2 runbook (`docs/agent-prompt.md`), via
+  the official `@elevenlabs/react-native` SDK (WebRTC/LiveKit) with an
+  ephemeral token from `POST /api/agent-token` — master key and agent ID
+  stay in Vercel. Visible 3-minute countdown with automatic cut-off
+  (also capped at 180 s in the agent settings), clear
+  connecting/listening/speaking states, and an automatic structured
+  ticket from the conversation transcript on finish. **Requires a
+  development build / internal APK** (native WebRTC modules; Expo Go
+  shows an honest notice and everything else keeps working there).
+  Pending: Jaime creates the agent in ElevenLabs, sets
+  `ELEVENLABS_AGENT_ID` in Vercel, and tests on the tablet.
 - **Accessibility:** ≥56pt touch targets, AA contrast, large type, everything
   usable without voice.
 - **CI:** GitHub Actions runs typecheck + unit tests on every push/PR.
 
-What does **not** exist yet: live voice agent, deployed backend (code in
-`api/` is ready; see `api/README.md`), accounts, app-store builds. No API keys ship in this app. Guide
+What does **not** exist yet: a created/configured ElevenLabs agent (prompt
+and steps ready in `docs/agent-prompt.md`), accounts, app-store builds. The
+backend proxy is deployed (`api.ivantechcoach.com`; see `api/README.md`).
+No API keys ship in this app. Guide
 narration cost 12,156 ElevenLabs credits once (20 Dec 2026); listening
 spends nothing.
 
@@ -163,8 +176,8 @@ pnpm test
 | 0 | Plan, architecture, decisions | Document approved ✅ |
 | 1 | Skeleton | Tabs navigate, es/ca/en switch, CI green ✅ |
 | 2 | Audio guides | 4 guides play offline, zero credits per listen ✅ (confirmed on Jaime's tablet) |
-| 3 | **Voice note → ticket (this)** | App + DEMO flow ready; real es + ca notes once the proxy is deployed |
-| 4 | Voice triage agent | Full Wi-Fi conversation resolved/escalated within caps |
+| 3 | Voice note → ticket | Real voice note → Scribe → Gemini → ticket, verified on Jaime's tablet ✅ |
+| 4 | **Voice triage agent (this)** | Full Wi-Fi conversation resolved/escalated within caps (dev build + agent creation pending) |
 | 5 | ReforCAT live demo (admin PIN) | 60-second demo showable to a real business |
 | 6 | Portfolio packaging | Internal APK, screenshots, demo video, pinned repo |
 

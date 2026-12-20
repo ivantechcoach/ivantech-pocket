@@ -7,6 +7,7 @@
  * callers fall back to clearly-labelled DEMO mode; nothing is faked.
  */
 import type { Language } from '../i18n/translations';
+import { parseAgentToken } from './agent';
 import { DEMO_TRANSCRIPTS, demoClassify, parseClassification, type Classification } from './ticket';
 
 export const API_BASE_URL: string | undefined =
@@ -51,6 +52,18 @@ export async function transcribeVoiceNote(uri: string, language: Language): Prom
   const data = JSON.parse(body) as { text?: unknown };
   if (typeof data.text !== 'string' || !data.text.trim()) throw new Error('empty-transcript');
   return data.text.trim();
+}
+
+/**
+ * Ephemeral ElevenAgents conversation token (Phase 4). The master key and
+ * agent ID stay in the backend; a 501 means the agent is not configured yet
+ * and the UI must say so honestly instead of faking a conversation.
+ */
+export async function fetchAgentToken(): Promise<string> {
+  const data = await postJson('/api/agent-token', {});
+  const token = parseAgentToken(data);
+  if (!token) throw new Error('invalid-agent-token');
+  return token;
 }
 
 /** Classify a transcript via the proxy → Gemini. Output is validated. */
