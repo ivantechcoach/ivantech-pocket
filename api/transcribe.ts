@@ -45,7 +45,8 @@ export default async function handler(req: ProxyRequest, res: ProxyResponse): Pr
   const language = (incoming as unknown as { get(name: string): unknown } | null)?.get('language');
 
   const form = new FormData();
-  form.append('file', file as Blob);
+  const named = file as Blob & { name?: string };
+  form.append('file', named, named.name || 'voice-note.m4a');
   form.append('model_id', process.env.SCRIBE_MODEL_ID ?? 'scribe_v1');
   if (language === 'es' || language === 'ca' || language === 'en') {
     form.append('language_code', language === 'ca' ? 'cat' : language);
@@ -57,7 +58,7 @@ export default async function handler(req: ProxyRequest, res: ProxyResponse): Pr
     body: form,
   }).catch(() => null);
   if (!upstream || !upstream.ok) {
-    res.status(502).json({ error: 'transcription-failed' });
+    res.status(502).json({ error: 'transcription-failed', upstreamStatus: upstream?.status ?? null });
     return;
   }
   const data = (await upstream.json().catch(() => null)) as { text?: unknown } | null;
