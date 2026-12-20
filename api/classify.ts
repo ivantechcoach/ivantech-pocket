@@ -35,7 +35,7 @@ export default async function handler(req: ProxyRequest, res: ProxyResponse): Pr
     return;
   }
 
-  const model = process.env.GEMINI_MODEL ?? 'gemini-2.0-flash';
+  const model = process.env.GEMINI_MODEL ?? 'gemini-3.5-flash-lite';
   const prompt = [
     'You classify IT support tickets for Ivan Tech Coach (Level 1-2 support, Tarragona).',
     `Reply with ONLY a JSON object: {"category": one of ${CATEGORIES.join('|')}, "urgency": one of ${URGENCIES.join('|')}, "summary": one short sentence in language "${language}"}.`,
@@ -51,12 +51,12 @@ export default async function handler(req: ProxyRequest, res: ProxyResponse): Pr
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.1, maxOutputTokens: 200 },
+        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 1000 },
       }),
     },
   ).catch(() => null);
   if (!upstream || !upstream.ok) {
-    res.status(502).json({ error: 'classification-failed' });
+    res.status(502).json({ error: 'classification-failed', upstreamStatus: upstream?.status ?? null });
     return;
   }
   const data = (await upstream.json().catch(() => null)) as {
