@@ -1,0 +1,46 @@
+{
+  "name": "ivantech-pocket",
+  "version": "0.3.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.1.4",
+    "expo-audio": "~58.0.12",
+    "expo-constants": "^58.0.16",
+    "expo-linking": "^58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "^5.11.1",
+    "react-native-screens": "^4.31.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.0",
+    "babel-jest": "^30.5.2",
+    "babel-preset-expo": "~58.0.31",
+    "jest": "^30.5.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --ci",
+    "preinstall": "node -e \"if(!/^pnpm\\//.test(process.env.npm_config_user_agent||'')){console.error('Use pnpm only (security policy). See AGENTS.md');process.exit(1)}\""
+  },
+  "private": false,
+  "description": "IvanTechPocket by Ivan Tech Coach — pocket IT support by voice (Expo/React Native). Phase 3: voice note to ticket (demo mode until the Vercel proxy is deployed).",
+  "license": "MIT",
+  "author": "Jaime Ivan Rodríguez Morales (Ivan Tech Coach) <contact@ivantechcoach.com>",
+  "homepage": "https://ivantechcoach.com",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  }
+}

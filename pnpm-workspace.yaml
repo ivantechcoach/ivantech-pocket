@@ -1,0 +1,4 @@
+# Only @parcel/watcher (Metro file watching) may run install scripts.
+# Everything else's build scripts stay blocked (supply-chain policy).
+allowBuilds:
+  '@parcel/watcher': true
